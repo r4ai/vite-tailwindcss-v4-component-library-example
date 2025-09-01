@@ -6,10 +6,21 @@ To install dependencies:
 bun install
 ```
 
-To run:
+To build:
 
 ```bash
-bun run index.ts
+bun run --cwd packages/ui build
+bun run --cwd packages/app build
 ```
 
-This project was created using `bun init` in bun v1.2.21. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+To run app:
+
+```bash
+bun run --cwd packages/app dev
+```
+
+To run ui library storybook:
+
+```bash
+bun run --cwd packages/ui storybook
+```
