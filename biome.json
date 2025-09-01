@@ -19,7 +19,14 @@
       "test": "recommended"
     },
     "rules": {
-      "recommended": true
+      "recommended": true,
+      "nursery": {
+        "useSortedClasses": {
+          "fix": "safe",
+          "level": "error",
+          "options": {}
+        }
+      }
     }
   },
   "javascript": {
