@@ -1,5 +1,14 @@
 # vite-tailwindcss-v4-component-library-example
 
+This is an example repo to create a Vite + Tailwind CSS v4 component library with storybook.
+
+Directory structure:
+
+- `packages/ui`: The UI component library
+- `packages/app`: The application that uses the UI component library
+
+## Commands
+
 To install dependencies:
 
 ```bash
