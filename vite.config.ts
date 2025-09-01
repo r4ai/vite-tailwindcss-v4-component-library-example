@@ -5,6 +5,8 @@ import { fileURLToPath } from "node:url"
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin"
 import react from "@vitejs/plugin-react-swc"
 import { defineConfig } from "vite"
+import dts from "vite-plugin-dts"
+import { dependencies, peerDependencies } from "./package.json"
 
 const dirname =
   typeof __dirname !== "undefined"
@@ -12,7 +14,55 @@ const dirname =
     : path.dirname(fileURLToPath(import.meta.url))
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    dts({
+      insertTypesEntry: true,
+      tsconfigPath: "tsconfig.app.json",
+      compilerOptions: {
+        declaration: true,
+        declarationMap: true,
+      },
+      exclude: ["*.stories.(tsx|jsx|ts|js)", "*.mdx"],
+    }),
+  ],
+  build: {
+    outDir: "dist",
+    cssMinify: false,
+    lib: {
+      entry: "src/index.ts",
+      name: "ui",
+      formats: ["es", "umd"],
+      cssFileName: "style",
+      fileName: (format) => `index.${format}.js`,
+    },
+    rollupOptions: {
+      external: [
+        ...Object.keys({ ...dependencies, ...peerDependencies }),
+        "react",
+        "react/jsx-runtime",
+        "react-dom",
+      ],
+      output: {
+        globals: {
+          ...Object.fromEntries(
+            Object.keys({ ...dependencies, ...peerDependencies }).map((key) => [
+              key,
+              key,
+            ]),
+          ),
+          react: "React",
+          "react/jsx-runtime": "react/jsx-runtime",
+          "react-dom": "ReactDOM",
+        },
+      },
+    },
+    sourcemap: true,
+    emptyOutDir: true,
+  },
+  css: {
+    devSourcemap: true,
+  },
   test: {
     projects: [
       // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
